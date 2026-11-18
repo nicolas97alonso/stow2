@@ -27,7 +27,7 @@ command_timeout = 200
 # is RPROMPT and lands next to where you type, on line 2, not out at the right
 # of the context line. `fill` is the documented way to right-align something
 # *above* the input line. Don't "simplify" this into right_format.
-format = "$directory$git_branch$git_status$fill$time$line_break$character"
+format = "$directory$git_branch$git_status$python$fill$time$line_break$character"
 
 [character]
 error_symbol = "[✗](bold red)"
@@ -71,6 +71,13 @@ stashed    = ""
 staged     = ""
 renamed    = ""
 deleted    = ""
+
+# Venv name only. The default format also prints the python version, which is
+# the Homebrew one, not the venv's. The parenthesised group hides itself when
+# no venv is active, so a bare .py directory doesn't render stray "()".
+[python]
+format = '[(\($virtualenv\) )]($style)'
+style = "green"
 
 # A literal space, overriding the default `.` -- the padding has to be
 # invisible. `style` is left alone because a space renders nothing regardless.
