@@ -1,0 +1,10 @@
+body {
+  --bold-weight: 800;
+  --bold-color: #c8c8c8;
+}
+.markdown-source-view.mode-source .cm-strong,
+.markdown-rendered strong,
+.markdown-rendered b {
+  font-weight: 800;
+  color: #c8c8c8;
+}
