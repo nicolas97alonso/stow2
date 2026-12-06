@@ -1,11 +1,11 @@
 return {
   "echasnovski/mini.nvim", -- We use the main repo to ensure it downloads correctly
   version = false,
-  lazy = false, -- load early so mini.icons can mock devicons before lualine/oil
+  lazy = false, -- load early so mini.icons can mock devicons before lualine/neo-tree
   priority = 900, -- after the colorscheme (1000), before everything else
   config = function()
     -- 🎨 Colorful file/folder icons (replaces nvim-web-devicons everywhere).
-    -- Must mock BEFORE lualine/oil require the real nvim-web-devicons.
+    -- Must mock BEFORE lualine/neo-tree require the real nvim-web-devicons.
     require("mini.icons").setup({
       style = "glyph",
     })
@@ -44,7 +44,7 @@ return {
     vim.api.nvim_create_autocmd("FileType", {
       group = vim.api.nvim_create_augroup("miniindentscope_disable", { clear = true }),
       -- cmd/msg/pager/dialog are ui2's own buffers (`:help ui2`).
-      pattern = { "help", "lazy", "mason", "oil", "TelescopePrompt", "cmd", "msg", "pager", "dialog" },
+      pattern = { "help", "lazy", "mason", "neo-tree", "TelescopePrompt", "cmd", "msg", "pager", "dialog" },
       callback = function()
         vim.b.miniindentscope_disable = true
       end,

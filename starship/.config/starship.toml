@@ -90,6 +90,8 @@ symbol = " "
 disabled = false
 format = "[$time]($style)"
 time_format = "%R"
-# Purple #a98fd2 at 6.1:1 (retuned; upstream #957fb8 was 4.87:1 and quieter).
-# `bright-black` (#54546d, 2.33:1) is the swap if this pulls too much focus.
-style = "purple"
+# bright-black = fujiGray #727169 (3.47:1), nvim's comment grey. The clock is the
+# least important thing on the line, so it reads as metadata instead of adding a
+# fifth accent hue beside cyan/yellow/blue/green. `purple` (#a98fd2, 6.12:1) is
+# the swap back if it should stand out.
+style = "bright-black"

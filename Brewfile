@@ -9,14 +9,12 @@
 # optional dependency of a plugin isn't an error anywhere.
 
 # Terminal + prompt + shell
-cask "ghostty"
 cask "font-jetbrains-mono-nerd-font" # font-family in ghostty/config; Nerd Font glyphs for lualine/mini.icons/blink/incline
 cask "font-hack-nerd-font"           # the only installed face serving U+21E1/21D5/21E3, starship's git_status ahead/diverged/behind arrows
 brew "starship"                      # reads starship/.config/starship.toml
 brew "zsh-autosuggestions"           # sourced by .zshrc section 9
 brew "zsh-syntax-highlighting"       # sourced by .zshrc section 9, must be last
 brew "stow"                          # how any of this gets symlinked into place
-brew "herdr"                         # workspaces/tabs/panes; herdr/ package
 
 # Editor
 brew "neovim"

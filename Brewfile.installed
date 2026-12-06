@@ -34,7 +34,6 @@ brew "glow"
 # GitHub Markdown previewer
 brew "grip"
 # Agent multiplexer that lives in your terminal
-brew "herdr"
 # Simple terminal UI for git commands
 brew "lazygit"
 # Postgres C API library
@@ -90,7 +89,6 @@ cask "font-googlesanscode-nerd-font"
 cask "font-hack-nerd-font"
 cask "font-jetbrains-mono-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian", args: { appdir: "~/Applications" }
 # Music streaming service

@@ -3,6 +3,15 @@
 Stow-based. Packages are symlinked into place with GNU stow. Edit the source under
 `~/stow/<package>/`, never the symlink target.
 
+`AGENTS.md` is a symlink to this file, for Codex. Edit `CLAUDE.md` only.
+
+## zsh package
+
+`zsh/.zshrc` and `zsh/.zshenv` are per-machine and gitignored; only the
+`*.example` files are tracked. Real changes go in `.zshrc` / `.zshenv`. Edit an
+`.example` only to change the template for new machines. `.zshrc.bak.*` are
+backups, also ignored.
+
 ## Editing the nvim config
 
 conform formats on save, and `lua` is wired to stylua, so **the config formats
@@ -190,6 +199,13 @@ chosen over that deliberately.
 
 ### Terminal
 
+**Status (2026-12-06):** the terminal is now Rex. `rex/.config/rex/init.lua`
+(stowed to `~/.config/rex`) holds only key bindings — no colors, no font. The
+Ghostty and Herdr configs are deleted from the working tree (still in git history)
+and `~/.config/ghostty` / `~/.config/herdr` no longer exist, so the Ghostty items
+below describe the old setup and are UNVERIFIED against Rex. Check how Rex takes
+its colors before relying on them.
+
 - `ghostty/.config/ghostty/config` — `background`, `foreground`, `cursor-color`,
   `cursor-text`, `selection-background/foreground`, `palette = 0..15`, plus
   `background-opacity` / `background-blur`.
@@ -198,11 +214,25 @@ chosen over that deliberately.
   Its built-in +/- backgrounds are fixed hex but theme-neutral.
 - `herdr/.config/herdr/config.toml` — nothing to change: `[theme] name = "terminal"`
   takes herdr's UI colors from the outer terminal, i.e. Ghostty's palette.
+- `~/.claude/themes/nico-dark.json` — **not in this repo** (`~/.claude` isn't
+  stowed), but it pins hexes, so it is a theme surface. It is `base: "dark"` with
+  every role mapped to a `palette.lua` hex, not `dark-ansi`: under this palette
+  `dark-ansi` paints `selectionBg` as `ansi:blue` and `diffAdded` as `ansi:green`
+  *backgrounds* (text on them 2.04:1 / 2.08:1), and maps `claude` to `redBright`,
+  which is samuraiRed — the same hue as `error`. Diff line bgs are kanagawa's own
+  `winterGreen` / `winterRed` (what nvim's `DiffAdd` / `DiffDelete` use). Four
+  values are derived rather than official: `diffAddedWord` `#577c47` /
+  `diffRemovedWord` `#a45f5d` (OKLCH, autumnGreen/autumnRed hue, C 0.09, L chosen so
+  the color is 3.55:1 against `bg` *and* `fg` is 3.56:1 on it — Claude Code uses
+  these keys both as the word-highlight bg and as the fg of `+N`/`-N` counts) and
+  `diffAddedDimmed` / `diffRemovedDimmed` (`winter*` at half chroma). Previous
+  file: `~/.claude/backups/nico-dark.json.bak-20261126`.
 
-The accent slots keep the mapping Omarchy's kanagawa theme uses (1 `autumnRed`,
-2 `autumnGreen`, 3 `boatYellow2`, 4 `crystalBlue`, 5 `oniViolet`, 6 `waveAqua1`,
-7/15 `fujiWhite`, 9 `samuraiRed`, 10 `springGreen`, 11 `carpYellow`, 12
-`springBlue`, 13 `springViolet1`, 14 `waveAqua2`), but the **values are the
+The accent slots use the slot order of kanagawa.nvim's own
+`extras/ghostty/kanagawa-wave` (1 `autumnRed`, 2 `autumnGreen`, 3 `boatYellow2`,
+4 `crystalBlue`, 5 `oniViolet`, 6 `waveAqua1`, 7 `oldWhite`, 8 `fujiGray`,
+9 `samuraiRed`, 10 `springGreen`, 11 `carpYellow`, 12 `springBlue`,
+13 `springViolet1`, 14 `waveAqua2`, 15 `fujiWhite`), but the **values are the
 retuned ones from `palette.lua`'s `kanagawa` table**, so terminal and editor
 share exact hexes. (Before the retune the terminal used Omarchy's values and nvim
 kanagawa.nvim's, and they diverged.) `foreground` / `cursor-color` /
@@ -226,9 +256,13 @@ upstream fujiWhite's contrast from 11.26:1 to 11.74:1 (the retuned `#e0ded5` is
 12.64:1). Keep `background`, `cursor-text` and
 `palette = 0` equal to each other and to `bg` in `palette.lua`.
 
-`bright-black` `#54546d` is the worst pairing against this base at 2.33:1 — it is
-`grey_dim`, i.e. line numbers, and that is intentional. Anything below ~2:1 there
-would make the gutter vanish.
+`bright-black` is `fujiGray` `#727169` (3.47:1, nvim's comment grey) and `white`
+is `oldWhite` `#c8c5b3` (9.81:1), changed 2026-11-26 from `sumiInk6` `#54546d`
+(2.33:1) and `fujiWhite`. With 7 = 15 the white/bright-white pair was one color,
+and 2.33:1 made zsh-autosuggestions (default `fg=8`) and eza metadata hard to
+read. This does **not** touch nvim's line numbers: those are `palette.lua`'s
+`grey_dim` drawn in truecolor (`termguicolors = true` in `init.lua`), and nvim
+never reads `palette = 0..15`.
 
 ### Font weight
 
@@ -358,11 +392,10 @@ reports "not a symlink" even though it is correctly stowed. Verify with
   6.10:1); `character` is `bold green` (#7aa668, 6.07:1); `git_branch` is
   `italic yellow` (#c7a15a, 7.04:1, far enough off cyan in hue that the two are
   distinct at a glance, with italic as a second non-color differentiator);
-  `git_status` is `blue` (#7c9cdb, 6.20:1); `time` is `purple` (#a98fd2, 6.12:1 —
-  brighter and more saturated than upstream's 4.87:1 `#957fb8`, so if it now pulls
-  focus, `bright-black` #54546d at 2.33:1 is the swap). Note
-  `black`/`bright-black` at 1.0:1/2.33:1 and the identical `white`/`bright-white`
-  are effectively unusable for distinguishing roles.
+  `git_status` is `blue` (#7c9cdb, 6.20:1); `time` is `bright-black` (#727169,
+  3.47:1 — the clock is metadata, so it is muted instead of being a fifth accent
+  hue; `purple` #a98fd2 at 6.12:1 is the swap back). Note `black` is 1.0:1 (it
+  equals `background`) and is unusable as a foreground.
 
   These numbers have gone stale twice: on 2026-09-28 they were still computed
   against the old `#1f1f28` Wave background, and on 2026-11-05 the accents were

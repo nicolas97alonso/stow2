@@ -44,7 +44,7 @@ return {
         section_separators = { left = sep.arrow_right, right = sep.arrow_left },
         component_separators = { left = sep.thin_right, right = sep.thin_left },
       },
-      extensions = { "oil", "fugitive", "lazy", "mason" },
+      extensions = { "neo-tree", "fugitive", "lazy", "mason" },
       sections = {
         lualine_a = { "mode" },
         lualine_b = { "branch", "diff", "diagnostics" },
